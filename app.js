@@ -161,6 +161,7 @@ let bgFlip = false;
 function setBg(b) {
   const on = bgFlip ? $('#bgA') : $('#bgB'), off = bgFlip ? $('#bgB') : $('#bgA');
   on.style.backgroundImage = `url(anh/nen/nen-${b.bg}.jpg), url(anh/nho/nen-${b.bg}.jpg)`;
+  if (!off.classList.contains('on')) { on.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { on.style.transition = ''; })); }   // lần mở đầu: hiện ngay, không mờ dần
   on.classList.add('on'); off.classList.remove('on'); bgFlip = !bgFlip;
 }
 let prevT0 = performance.now() / 1000;

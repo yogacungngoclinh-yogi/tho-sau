@@ -1,6 +1,6 @@
 /* Lưu sẵn app để mở nhanh và tập được khi mạng yếu. Đổi BAN khi cập nhật file. */
-const BAN = 'linora-tho-v1';
-const CORE = ['./', 'index.html', 'style.css?v=6', 'app.js?v=6', 'manifest.webmanifest', 'anh/logo-tron.png',
+const BAN = 'linora-tho-v2';
+const CORE = ['./', 'index.html', 'style.css?v=7', 'app.js?v=7', 'manifest.webmanifest', 'anh/logo-tron.png',
   'am-thanh/giong-linh/hit-vao.mp3', 'am-thanh/giong-linh/nin-tho.mp3', 'am-thanh/giong-linh/tho-ra.mp3',
   'am-thanh/chuong/chuong-bat-ngan.mp3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(BAN).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
